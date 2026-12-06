@@ -721,7 +721,7 @@ function startWeakDrill() {
 function resumeSession() {
   if (!state.activeSession || !state.activeSession.queue.length) return;
   clearAutoNext();
-  if (!state.activeSession.currentChoices) prepareCurrentQuestion();
+  prepareCurrentQuestion();
   ui.view = "quiz"; ui.answered = false; applyTheme(state.activeSession.theme); render();
 }
 
@@ -930,7 +930,7 @@ function renderHome() {
 
   return `
     <div class="topbar">
-      <div class="brand"><span>🧪 中学理科マスター</span><span class="brand-badge">1000問</span></div>
+      <div class="brand"><span>🧪 中学理科マスター</span><span class="brand-badge">1000問 v2</span></div>
       <div class="top-actions">
         <button class="icon-btn highlight" onclick="openModal('rewards')">💰 ¥${rw.unlockedAmt.toLocaleString()}</button>
         <button class="icon-btn" onclick="openModal('titles')">🏆</button>
